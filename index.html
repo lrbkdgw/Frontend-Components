@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN" class="theme-glassmorphism">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Frontend Components 的液态玻璃组件目录">
+  <title>液态玻璃 · Frontend Components</title>
+  <link rel="stylesheet" href="glass.css">
+  <script src="components.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">跳到组件目录</a>
+  <header class="mast glass">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Frontend Components</a>
+    <label class="theme-picker"><span>主题</span>
+      <select id="theme" aria-label="主题">
+        <option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option>
+      </select>
+    </label>
+  </header>
+  <main class="shell">
+    <aside class="index-rail">
+      <nav id="categories" aria-label="组件分类"></nav>
+    </aside>
+    <section class="collection" aria-labelledby="gallery-title">
+      <div class="collection-top">
+        <div><h1 id="gallery-title">液态玻璃</h1><p id="catalog-count" role="status"></p></div>
+        <label class="find"><span class="sr-only">搜索组件</span><input id="find" type="search" placeholder="搜索组件…" autocomplete="off"></label>
+      </div>
+      <div id="catalog" tabindex="-1"></div>
+      <p class="no-results glass" hidden>没有匹配的组件。试试其他关键词。</p>
+      <noscript>启用 JavaScript 后即可浏览组件示例。</noscript>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Frontend Components</span><a href="https://github.com/lrbkdgw/Frontend-Components/discussions">项目讨论</a></footer>
+  <p id="site-status" class="copy-notice glass" role="status" hidden></p>
+</body>
+</html>

@@ -1,0 +1,234 @@
+.theme-glassmorphism {
+  color-scheme: light;
+  --ui-bg: #eef1fb;
+  --ui-surface: #f5f7ff;
+  --ui-pop: #edf0fa;
+  --ui-text: #1e1b4b;
+  --ui-text-muted: #374151;
+  --ui-link: #4338ca;
+  --ui-accent: #4338ca;
+  --ui-on-accent: #fff;
+  --ui-border: #58647c;
+  --ui-focus: #312e81;
+  --ui-tint: rgb(238 242 255 / .18);
+  --ui-guard: rgb(255 255 255 / .81);
+  --ui-deck: rgb(255 255 255 / .52);
+  --ui-control: #eef1fb;
+  --ui-active: #dce4ff;
+  --ui-edge: rgb(30 27 75 / .21);
+  --ui-shine: rgb(255 255 255 / .9);
+  --ui-stage-glint: rgb(255 255 255 / .74);
+  --ui-pop-tint: rgb(238 242 255 / .26);
+  --ui-pop-guard: rgb(255 255 255 / .91);
+  --ui-shadow: 0 14px 34px rgb(34 33 89 / .15), inset 0 1px 0 var(--ui-shine);
+  --ui-band-a: #96a4ff;
+  --ui-band-b: #f6a4ce;
+  --ui-band-c: #80d5d4;
+  --ui-error: #991b1b;
+  --ui-good: #16624b;
+  --ui-radius: 16px;
+  --ui-font: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+.theme-glassmorphism[data-theme=dark] {
+  color-scheme: dark;
+  --ui-bg: #0a0a1a;
+  --ui-surface: #272735;
+  --ui-pop: #42424e;
+  --ui-text: #f8fafc;
+  --ui-text-muted: #cbd5e1;
+  --ui-link: #e0e7ff;
+  --ui-accent: #c7d2fe;
+  --ui-on-accent: #21204f;
+  --ui-border: #a5b4fc;
+  --ui-focus: #fff;
+  --ui-tint: rgb(255 255 255 / .15);
+  --ui-guard: rgb(10 10 26 / .84);
+  --ui-deck: rgb(10 10 26 / .57);
+  --ui-control: #363645;
+  --ui-active: #353664;
+  --ui-edge: rgb(255 255 255 / .25);
+  --ui-shine: rgb(255 255 255 / .29);
+  --ui-stage-glint: rgb(255 255 255 / .12);
+  --ui-pop-tint: rgb(255 255 255 / .26);
+  --ui-pop-guard: rgb(10 10 26 / .94);
+  --ui-shadow: 0 16px 38px rgb(0 0 0 / .35), inset 0 1px 0 var(--ui-shine);
+  --ui-band-a: #383390;
+  --ui-band-b: #823e70;
+  --ui-band-c: #237478;
+  --ui-error: #ffe4e6;
+  --ui-good: #a7f3d0;
+}
+.theme-glassmorphism *, .theme-glassmorphism *::before, .theme-glassmorphism *::after { box-sizing: border-box }
+.theme-glassmorphism body {
+  margin: 0; min-height: 100vh; color: var(--ui-text); font: 1rem/1.55 var(--ui-font);
+  background: linear-gradient(132deg, var(--ui-bg) 4%, var(--ui-band-a) 30%, var(--ui-band-c) 53%, var(--ui-band-b) 76%, var(--ui-bg) 96%) fixed;
+}
+.theme-glassmorphism [hidden] { display: none !important }
+.theme-glassmorphism :focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 4px }
+.theme-glassmorphism a { color: var(--ui-link); text-underline-offset: .22em }
+.theme-glassmorphism h1, .theme-glassmorphism h2, .theme-glassmorphism h3, .theme-glassmorphism p { margin: 0 }
+.theme-glassmorphism button, .theme-glassmorphism input, .theme-glassmorphism textarea, .theme-glassmorphism select { font: inherit }
+.theme-glassmorphism button, .theme-glassmorphism select, .theme-glassmorphism summary { cursor: pointer }
+.theme-glassmorphism button, .theme-glassmorphism .field, .theme-glassmorphism :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]), textarea, select) {
+  color: var(--ui-text); background: var(--ui-control); border: 1px solid var(--ui-border);
+  border-radius: 12px; min-height: 44px; padding: 8px 13px; max-width: 100%;
+}
+.theme-glassmorphism :is(input,textarea)::placeholder { color: var(--ui-text-muted); opacity: 1 }
+.theme-glassmorphism :is(input[type=checkbox],input[type=radio],input[type=range],progress) { accent-color: var(--ui-accent) }
+.theme-glassmorphism input[type=file] { max-width: 100% }
+.theme-glassmorphism :is(button,input,select,textarea):disabled { opacity: .68; cursor: default }
+.theme-glassmorphism button:active:not(:disabled) { transform: scale(.98) }
+.theme-glassmorphism button[aria-pressed=true], .theme-glassmorphism button[aria-selected=true], .theme-glassmorphism button[aria-current=page], .theme-glassmorphism .active-chip { background: var(--ui-active); font-weight: 700 }
+.theme-glassmorphism .primary { background: var(--ui-accent); color: var(--ui-on-accent); border-color: var(--ui-accent); font-weight: 700 }
+.theme-glassmorphism .glass { background: var(--ui-surface); border: 1px solid var(--ui-edge); border-radius: var(--ui-radius); box-shadow: var(--ui-shadow) }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .theme-glassmorphism .glass { background: linear-gradient(var(--ui-tint),var(--ui-tint)),var(--ui-guard); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px) }
+}
+.theme-glassmorphism .skip { position: fixed; top: 8px; left: 8px; z-index: 20; padding: 8px 16px; background: var(--ui-surface); transform: translateY(-160%) }
+.theme-glassmorphism .skip:focus { transform: none }
+.theme-glassmorphism .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.theme-glassmorphism .mast { position: sticky; inset-block-start: 0; z-index: 5; border-radius: 0; min-height: 68px; padding: 8px max(16px, calc((100% - 1300px)/2)); display: flex; justify-content: space-between; align-items: center; gap: 12px }
+.theme-glassmorphism .brand { display: flex; align-items: center; gap: 12px; color: var(--ui-text); text-decoration: none; font-weight: 780; line-height: 1.2 }
+.theme-glassmorphism .brand-mark { flex: 0 0 26px; height: 26px; border: 1px solid var(--ui-border); border-radius: 9px 5px 9px 5px; background: linear-gradient(148deg,var(--ui-shine),var(--ui-band-c) 38%,var(--ui-band-a) 62%,var(--ui-band-b)); box-shadow: inset 0 1px var(--ui-shine); transform: rotate(-12deg) }
+.theme-glassmorphism .theme-picker, .theme-glassmorphism .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+.theme-glassmorphism .theme-picker { flex-wrap: nowrap; flex-shrink: 0; font-size: .875rem }
+.theme-glassmorphism .theme-picker select { padding-inline: 8px }
+.theme-glassmorphism .shell { max-width: 1364px; padding: 34px 32px 64px; margin: auto; display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 32px }
+.theme-glassmorphism .index-rail { min-width: 0 }
+.theme-glassmorphism .index-rail nav { position: sticky; top: 102px; display: grid; gap: 3px; border: 1px solid var(--ui-edge); border-radius: 12px; padding: 8px; background: var(--ui-surface) }
+.theme-glassmorphism .index-rail a { display: flex; justify-content: space-between; align-items: center; gap: 6px; min-height: 40px; padding: 5px 9px; border-radius: 7px; color: var(--ui-text); text-decoration: none; font-size: .875rem }
+.theme-glassmorphism .index-rail a:is(:hover,[aria-current=location]) { background: var(--ui-active) }
+.theme-glassmorphism .index-rail small { color: var(--ui-text-muted); font-variant-numeric: tabular-nums }
+.theme-glassmorphism .collection-top, .theme-glassmorphism .section-title { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 12px }
+.theme-glassmorphism .collection-top { margin-bottom: 32px; border-bottom: 1px solid var(--ui-edge); padding: 15px 20px; border-radius: 12px; background: var(--ui-surface) }
+.theme-glassmorphism h1 { font-size: 2.5rem; font-weight: 820; line-height: 1.15 }
+.theme-glassmorphism .collection-top p { color: var(--ui-text-muted); margin-top: 6px; font-size: .9rem }
+.theme-glassmorphism .find { width: min(100%, 290px) }
+.theme-glassmorphism .find input { width: 100% }
+.theme-glassmorphism .group { scroll-margin-top: 90px; margin-bottom: 40px }
+.theme-glassmorphism .section-title { margin-bottom: 12px }
+.theme-glassmorphism .section-title h2 { font-size: 1.15rem; padding: 5px 13px; background: var(--ui-surface); border-radius: 8px }
+.theme-glassmorphism .shelf { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
+.theme-glassmorphism .specimen { min-width: 0; padding: 13px; --ui-glint: 38%; }
+.theme-glassmorphism .specimen-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px 9px }
+.theme-glassmorphism .specimen-head h3 { font-size: 1rem; line-height: 1.3 }
+.theme-glassmorphism .icon-button { min-width: 44px; padding-inline: 10px; display: inline-grid; place-items: center }
+.theme-glassmorphism .icon { width: 18px; height: 18px; vertical-align: middle; flex-shrink: 0 }
+.theme-glassmorphism .stage {
+  display: grid; align-content: center; min-height: 153px; min-width: 0; padding: 16px; border-radius: 13px;
+  border: 1px solid var(--ui-edge);
+  background: linear-gradient(132deg,transparent 11%,var(--ui-stage-glint) 46%,transparent 73%) var(--ui-glint) 0 / 185% 100%,
+              var(--ui-deck); box-shadow: inset 0 1px 0 var(--ui-shine);
+}
+.theme-glassmorphism .demo { min-width: 0; overflow-wrap: anywhere }
+.theme-glassmorphism .demo img, .theme-glassmorphism .demo svg.art { max-width: 100%; height: auto }
+.theme-glassmorphism .stack { display: grid; gap: 10px; align-content: start; min-width: 0 }
+.theme-glassmorphism .stack label { display: grid; gap: 4px; font-weight: 600 }
+.theme-glassmorphism .stack :is(input:not([type=radio],[type=checkbox],[type=range]), textarea,select) { width: 100% }
+.theme-glassmorphism .stack textarea { resize: vertical }
+.theme-glassmorphism .demo :is(small,output,.muted) { color: var(--ui-text-muted) }
+.theme-glassmorphism .demo [data-error] { color: var(--ui-error) }
+.theme-glassmorphism .readable { background: var(--ui-surface); border-radius: 8px; padding: 8px 10px }
+.theme-glassmorphism .number { font-variant-numeric: tabular-nums }
+.theme-glassmorphism .text-example strong { display: block; font-size: 1.45rem }
+.theme-glassmorphism .quote { margin: 0; border-inline-start: 3px solid var(--ui-link) }
+.theme-glassmorphism .demo pre { background: var(--ui-control); margin: 0; padding: 10px; border-radius: 8px; overflow-x: auto; white-space: pre; font-size: .88rem }
+.theme-glassmorphism .demo code { font: .9em/1.5 ui-monospace, monospace }
+.theme-glassmorphism .divider { display: flex; align-items: center; gap: 8px }
+.theme-glassmorphism .divider::before, .theme-glassmorphism .divider::after { content: ""; height: 1px; background: var(--ui-border); flex: 1 }
+.theme-glassmorphism .layout-sample { display: grid; grid-template-columns: 1fr 2fr; gap: 6px }
+.theme-glassmorphism .layout-sample :first-child { grid-column: 1/-1 }
+.theme-glassmorphism .layout-sample span, .theme-glassmorphism .tiles span, .theme-glassmorphism .frame-sample > div { background: var(--ui-control); padding: 7px; border: 1px solid var(--ui-edge); border-radius: 8px; text-align: center }
+.theme-glassmorphism .tiles { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px }
+.theme-glassmorphism .tiles.flex { display: flex; flex-wrap: wrap }
+.theme-glassmorphism .tiles.flex span { flex: 1 1 50px }
+.theme-glassmorphism .frame-sample > div { width: min(100%, 170px); margin-inline: auto }
+.theme-glassmorphism .switch { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; cursor: pointer }
+.theme-glassmorphism .switch input { appearance: none; background: var(--ui-control); border: 1px solid var(--ui-border); border-radius: 24px; width: 48px; height: 27px; padding: 3px; margin: 0 }
+.theme-glassmorphism .switch input::before { content: ""; display: block; border-radius: 50%; width: 19px; height: 19px; background: var(--ui-text) }
+.theme-glassmorphism .switch input:checked { background: var(--ui-accent) }
+.theme-glassmorphism .switch input:checked::before { background: var(--ui-on-accent); transform: translateX(20px) }
+.theme-glassmorphism .choice { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px; gap: 6px }
+.theme-glassmorphism .range { width: min(100%, 240px) }
+.theme-glassmorphism .drop { border: 1px dashed var(--ui-border); padding: 10px; border-radius: 8px; background: var(--ui-surface) }
+.theme-glassmorphism .drop.dragging { border-style: solid; background: var(--ui-active) }
+.theme-glassmorphism :is(.demo-nav,.breadcrumb,.steps) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; list-style: none; padding: 0; margin: 0 }
+.theme-glassmorphism .demo-nav.side { display: grid; justify-items: start; border-inline-start: 1px solid var(--ui-border); padding-inline-start: 8px }
+.theme-glassmorphism .nav-current { font-weight: 700; text-decoration-thickness: 2px }
+.theme-glassmorphism .steps li { border-bottom: 2px solid var(--ui-edge) }
+.theme-glassmorphism .steps [aria-current=step] { border-color: var(--ui-link); font-weight: 700 }
+.theme-glassmorphism .avatar { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ui-border); color: var(--ui-link); background: var(--ui-active); font-weight: 750 }
+.theme-glassmorphism .tag, .theme-glassmorphism .badge { display: inline-flex; gap: 5px; align-items: center; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--ui-border); background: var(--ui-active); font-size: .875rem }
+.theme-glassmorphism .dot { width: 9px; height: 9px; background: var(--ui-good); border-radius: 50%; display: inline-block }
+.theme-glassmorphism .table-wrap { overflow: auto; border-radius: 8px; background: var(--ui-surface) }
+.theme-glassmorphism .demo table { width: 100%; border-collapse: collapse; text-align: start }
+.theme-glassmorphism .demo :is(th,td) { text-align: start; border-bottom: 1px solid var(--ui-edge); padding: 5px 8px }
+.theme-glassmorphism .demo th button { background: var(--ui-surface) }
+.theme-glassmorphism .demo-list { margin: 0; padding: 6px 12px 6px 30px }
+.theme-glassmorphism .demo-list li + li { border-top: 1px solid var(--ui-edge) }
+.theme-glassmorphism .demo details { border: 1px solid var(--ui-edge); background: var(--ui-surface); border-radius: 8px; padding: 4px 10px }
+.theme-glassmorphism .demo summary { min-height: 40px; padding-block: 8px; font-weight: 650 }
+.theme-glassmorphism .art-button { padding: 4px; line-height: 0 }
+.theme-glassmorphism .art { display: block; border-radius: 8px }
+.theme-glassmorphism .status-line { border-inline-start: 3px solid var(--ui-error) }
+.theme-glassmorphism .demo progress { width: min(100%, 250px); height: 14px }
+.theme-glassmorphism .spinner { display: inline-block; width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--ui-border); border-inline-end-color: transparent; animation: glass-spin .8s linear infinite }
+@keyframes glass-spin { to { transform: rotate(1turn) } }
+.theme-glassmorphism .skeleton { display: grid; gap: 8px }
+.theme-glassmorphism .skeleton i { display: block; width: 85%; border-radius: 6px; height: 11px; background: linear-gradient(105deg,var(--ui-active) 35%,var(--ui-surface) 50%,var(--ui-active) 65%) 100% 0 / 300% 100%; animation: glass-scan 1.6s linear infinite }
+.theme-glassmorphism .skeleton i:nth-child(2) { width: 68% }
+.theme-glassmorphism .skeleton i:nth-child(3) { width: 76% }
+@keyframes glass-scan { to { background-position: 0 0 } }
+.theme-glassmorphism .overlay, .theme-glassmorphism .popover, .theme-glassmorphism .tooltip, .theme-glassmorphism .toast {
+  color: var(--ui-text); background: var(--ui-pop); border: 1px solid var(--ui-border);
+  border-radius: 15px; padding: 16px; box-shadow: var(--ui-shadow); max-height: calc(100dvh - 32px - env(safe-area-inset-bottom)); overflow: auto
+}
+.theme-glassmorphism .overlay { width: min(92vw,460px); max-width: none }
+.theme-glassmorphism .overlay:not([open]) { display: none }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .theme-glassmorphism .overlay { background: linear-gradient(var(--ui-pop-tint),var(--ui-pop-tint)),var(--ui-pop-guard); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px) }
+}
+.theme-glassmorphism .overlay[open] { animation: glass-open .18s ease-out }
+.theme-glassmorphism .overlay::backdrop { background: rgb(10 10 26 / .55) }
+.theme-glassmorphism .overlay.drawer { margin: 0 0 0 auto; inset: 0 0 0 auto; height: 100dvh; max-height: 100dvh; padding-bottom: max(16px,env(safe-area-inset-bottom)); border-radius: 16px 0 0 16px }
+@keyframes glass-open { from { opacity: .85; transform: translateY(6px) } }
+.theme-glassmorphism .anchor { position: relative; width: fit-content; max-width: 100% }
+.theme-glassmorphism .popover, .theme-glassmorphism .tooltip { position: absolute; inset: auto auto calc(100% + 6px) 0; z-index: 2; width: max-content; max-width: min(220px,70vw); padding: 8px }
+.theme-glassmorphism .specimen:has(.popover:not([hidden]),.tooltip:not([hidden])) { z-index: 3 }
+.theme-glassmorphism .tooltip { font-size: .875rem; pointer-events: none }
+.theme-glassmorphism .toast { margin-top: 8px }
+.theme-glassmorphism .copy-notice { position: fixed; right: 16px; bottom: max(16px,env(safe-area-inset-bottom)); z-index: 10; max-width: calc(100% - 32px); padding: 9px 16px }
+.theme-glassmorphism .copy-text { width: 100%; min-height: 160px }
+.theme-glassmorphism .no-results { padding: 16px }
+.theme-glassmorphism .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 20px max(16px,calc((100% - 1300px)/2)); background: var(--ui-surface); font-size: .875rem }
+.theme-glassmorphism .standalone { width: min(520px,calc(100% - 32px)); margin: 6vh auto; padding: 16px }
+.theme-glassmorphism .standalone > h1 { font-size: 1.45rem; margin-bottom: 12px }
+@media (hover: hover) and (pointer: fine) {
+  .theme-glassmorphism button:not(.primary,:disabled):hover { background: var(--ui-active); box-shadow: inset 0 1px 0 var(--ui-shine) }
+  .theme-glassmorphism .specimen:hover { border-top-color: var(--ui-shine) }
+}
+@media (max-width: 890px) {
+  .theme-glassmorphism .shell { grid-template-columns: minmax(0,1fr); gap: 15px; padding: 16px }
+  .theme-glassmorphism .index-rail nav { display: flex; flex-wrap: wrap; position: static; gap: 0 }
+  .theme-glassmorphism .index-rail a { gap: 5px; min-height: 36px }
+}
+@media (max-width: 620px) {
+  .theme-glassmorphism .shelf { grid-template-columns: minmax(0,1fr) }
+  .theme-glassmorphism h1 { font-size: 2rem }
+  .theme-glassmorphism .theme-picker > span { display: none }
+  .theme-glassmorphism .collection-top { padding: 12px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-glassmorphism :is(.spinner,.skeleton i,.overlay[open]) { animation: none }
+  .theme-glassmorphism button:active:not(:disabled) { transform: none }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .theme-glassmorphism body { background: var(--ui-bg) }
+  .theme-glassmorphism :is(.glass,.stage,.overlay) { background: var(--ui-surface); -webkit-backdrop-filter: none; backdrop-filter: none }
+}
+@media (forced-colors: active) {
+  .theme-glassmorphism :is(.glass,.stage,.overlay,.popover,.tooltip) { background: Canvas; color: CanvasText; border: 1px solid CanvasText; box-shadow: none }
+  .theme-glassmorphism :focus-visible { outline-color: Highlight }
+  .theme-glassmorphism .switch input { appearance: auto }
+  .theme-glassmorphism .switch input::before { display: none }
+}
